@@ -1,0 +1,308 @@
+:root {
+  --admin-main-color: #ff005c;
+  --admin-main-hover-color: #ff005c80;
+  --main-color: hsla(161, 43%, 57%, 0.72);
+  --main-color-shadow: hsla(161, 43%, 57%, 0.72)59;
+  --main-color-light: hsla(161, 43%, 57%, 0.72)33;
+  --main-color-lighter: hsla(161, 43%, 57%, 0.72)17;
+  --logo-height: 45px;
+  --auth-bg-image: none; /* removed external image to prevent it showing on auth pages */
+  --auth-bg-position: center;
+  --auth-bg-text-color: #FFF;
+  --auth-panel-background: #FFFFFF;
+  --auth-panel-color: #e2e2e2;
+  --auth-link-color: #fff;
+  --auth-link-hover-color: var(--main-color);
+  --auth-btn-background: var(--main-color);
+  --auth-btn-color: #FFFFFF;
+  --auth-btn-hover-background: #FFFFFF;
+  --auth-btn-hover-color: var(--main-color);
+  --netflix-height: 75vh;
+  --netflix-menu-text: #9ca5a9;
+
+  /* Cores para o modo claro */
+  --background-color-light: #ffffff;
+  --text-color-light: #333333;
+  --border-color-light: #e2e2e2;
+
+  /* Cores para o modo escuro */
+  --background-color-dark: #121212;
+  --text-color-dark: #f5f5f5;
+  --border-color-dark: #333333;
+
+  /* Variáveis para a página de vitrine (área de membros) */
+  --header-background: #ffffff;
+  --header-background-dark: #1a1a1a;
+  --footer-background: #f5f5f5;
+  --footer-background-dark: #1a1a1a;
+  --card-background: #ffffff;
+  --card-background-dark: #1e1e1e;
+  --dropdown-background: #ffffff;
+  --dropdown-background-dark: #2a2a2a;
+  --progress-background: #e0e0e0;
+  --progress-background-dark: #333333;
+  --text-muted: #6c757d;
+  --text-muted-dark: #a0a0a0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s, color 0.3s;
+  min-height: 100vh;
+}
+
+/* Global neutral background (replace black behind removed images) */
+body, .app {
+  background-color: #2f2f2f; /* medium gray */
+  color: var(--text-color-light);
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto; /* allow vertical scrolling */
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  height: auto; /* allow content to grow and enable page scroll */
+}
+
+/* Modo claro (padrão) */
+.app {
+  background-color: var(--background-color-light);
+  color: var(--text-color-light);
+}
+
+/* Modo escuro */
+.app.dark-mode {
+  background-color: var(--background-color-dark);
+  color: var(--text-color-dark);
+}
+
+/* Garante que dark-mode seja aplicado ao carregar (fallback) */
+body.dark-mode, .app.dark-mode { background-color: var(--background-color-dark); color: var(--text-color-dark); }
+
+
+.dark-mode .auth-panel {
+  background-color: #1e1e1e;
+  color: var(--text-color-dark);
+}
+
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea {
+  background-color: #333;
+  color: #fff;
+  border-color: #555;
+}
+
+.dark-mode button {
+  background-color: var(--main-color);
+  color: #fff;
+}
+
+.dark-mode button:hover {
+  background-color: #fff;
+  color: var(--main-color);
+}
+
+/* Estilos para formulários */
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid var(--border-color-light);
+  border-radius: 4px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+.dark-mode input:focus,
+.dark-mode select:focus,
+.dark-mode textarea:focus {
+  border-color: var(--main-color);
+  outline: none;
+}
+
+/* Estilos para botões */
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Estilos para links */
+a {
+  color: var(--main-color);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.dark-mode a {
+  color: var(--main-color);
+}
+
+/* Layout de autenticação */
+.auth-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+.auth-bg {
+  flex: 1;
+  background-image: var(--auth-bg-image);
+  background-position: var(--auth-bg-position);
+  background-size: cover;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  color: var(--auth-bg-text-color);
+}
+
+/* Force auth background removal and neutral page behind forms */
+.auth-bg {
+  background-image: none !important;
+  background: transparent !important;
+  display: none !important; /* hide any decorative auth background column */
+}
+
+.auth-panel-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Centralize auth panels and make responsive */
+.auth-wrapper, .auth-panel-wrapper {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 100vh !important;
+  padding: 20px !important;
+  background: transparent !important;
+}
+
+.auth-panel {
+  width: 100% !important;
+  max-width: 460px !important;
+  margin: 0 auto !important;
+  padding: 28px !important;
+  border-radius: 10px !important;
+  background-color: #232323 !important; /* darker panel to contrast with page gray */
+  box-shadow: 0 8px 30px rgba(0,0,0,0.45) !important;
+}
+
+.auth-logo {
+  display: block;
+  margin: 0 auto 30px;
+  max-width: 200px;
+  height: auto;
+}
+
+.auth-tab {
+  display: flex;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--border-color-light);
+}
+
+.auth-link {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  color: var(--auth-link-color);
+  font-weight: 600;
+}
+
+.auth-link.active {
+  border-bottom: 2px solid var(--main-color);
+}
+
+.auth-btn {
+  width: 100%;
+  background-color: var(--auth-btn-background);
+  color: var(--auth-btn-color);
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.auth-btn:hover {
+  background-color: var(--auth-btn-hover-background);
+  color: var(--auth-btn-hover-color);
+}
+
+/* Theme toggle common style (matches vitrine) */
+.theme-toggle {
+  background-color: var(--main-color);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+  transition: background-color 0.2s ease, opacity 0.15s;
+}
+
+.theme-toggle:hover {
+  background-color: var(--main-color-hover);
+}
+
+.dark-mode .theme-toggle {
+  background-color: rgba(255,255,255,0.08);
+  color: var(--text-color-dark);
+}
+
+/* Ensure theme-toggle icon is centered and square */
+.theme-toggle .icon { width: 20px; height: 20px; }
+
+/* Smaller panels on very small screens */
+@media (max-width: 480px) {
+  .auth-panel {
+    max-width: 92% !important;
+    padding: 16px !important;
+    border-radius: 8px !important;
+  }
+}
+
+/* Ensure footer/credits inside auth area are centered and visible on gray background */
+.auth-credits, .footer-message, .footer-copyright {
+  text-align: center !important;
+  color: rgba(255,255,255,0.8) !important;
+}
+
+/* Make sure other auth-related elements don't reintroduce background images inline */
+.auth-bg[style] {
+  background-image: none !important;
+  background: transparent !important;
+  display: none !important;
+}
+
+/* Ensure course/login pages keep scroll and layout behaviour */
+html, body { height: auto; }

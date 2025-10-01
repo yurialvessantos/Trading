@@ -1,0 +1,101 @@
+/* Transparent circular controls for search and bell in Vitrine header */
+/* Header background stripe on scroll to match theme */
+.nav-top.scrolled-dark { background: #0f1417 !important; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.nav-top.scrolled-light { background: #ffffff !important; border-bottom: 1px solid rgba(17,24,39,0.06); }
+.nav-top.scrolled-dark, .nav-top.scrolled-light { position: sticky; top: 0; z-index: 1000; }
+
+
+/* Base buttons */
+.nav-top .nav-search,
+.nav-top .nav-bell,
+.nav-top a.nav-bell {
+  background: transparent !important;
+  border: none !important;
+  outline: none;
+  width: 44px;
+  height: 44px;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.75);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.05s ease;
+}
+
+/* Icon inherits currentColor; make sure strokes are visible */
+.nav-top .nav-search .icon,
+.nav-top .nav-bell .icon,
+.nav-top a.nav-bell .icon {
+  fill: currentColor !important;
+  stroke: currentColor !important;
+  opacity: 0.9;
+}
+
+/* Hover/Dark mode */
+body.dark-mode .nav-top .nav-search:hover,
+body.dark-mode .nav-top .nav-bell:hover,
+body.dark-mode .nav-top a.nav-bell:hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Light mode */
+body:not(.dark-mode) .nav-top .nav-search,
+body:not(.dark-mode) .nav-top .nav-bell,
+body:not(.dark-mode) .nav-top a.nav-bell {
+  color: rgba(17, 24, 39, 0.65);
+}
+body:not(.dark-mode) .nav-top .nav-search:hover,
+body:not(.dark-mode) .nav-top .nav-bell:hover,
+body:not(.dark-mode) .nav-top a.nav-bell:hover {
+  background-color: rgba(0, 0, 0, 0.06) !important;
+  color: rgba(17, 24, 39, 0.9) !important;
+}
+
+/* Remove any inherited min-width that could cause pill/oval look */
+.nav-top .nav-search,
+.nav-top .nav-bell,
+.nav-top a.nav-bell {
+  min-width: 44px !important;
+}
+
+
+/* Quando a página não adiciona a classe automaticamente, exibe uma barra fixa default */
+.nav-top { position: sticky; top: 0; z-index: 1000; }
+body.dark-mode .nav-top { background: #0f1417 !important; }
+body:not(.dark-mode) .nav-top { background: #ffffff !important; }
+
+/* Mobile: make notificacao popup responsive and within viewport */
+@media (max-width: 575px) {
+  .dropdown-notificacao-wrapper .dropdown-menu.notificacao {
+    position: fixed !important;
+    top: 56px !important; /* place just below the sticky header */
+    left: 8px !important;
+    right: 8px !important;
+    width: auto !important;
+    max-width: calc(100vw - 16px) !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25) !important;
+    border-radius: 8px !important;
+    margin: 0 !important;
+    z-index: 1100 !important;
+  }
+
+  /* Ensure internal content wraps and is scrollable if tall */
+  .dropdown-notificacao-wrapper .dropdown-menu.notificacao .container {
+    max-height: calc(100vh - 96px);
+    overflow: auto;
+  }
+}
+
+/* Small tablets: keep popup aligned to right but constrained */
+@media (min-width: 576px) and (max-width: 991px) {
+  .dropdown-notificacao-wrapper .dropdown-menu.notificacao {
+    right: 8px !important;
+    left: auto !important;
+    width: 360px !important;
+    max-width: calc(100vw - 16px) !important;
+  }
+}
+

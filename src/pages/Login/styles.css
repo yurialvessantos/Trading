@@ -1,0 +1,178 @@
+/* === ESTILOS AJUSTADOS LOGIN === */
+
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+}
+
+.auth-bg {
+  background-image: var(--auth-bg-image);
+  background-position: var(--auth-bg-position);
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--auth-bg-text-color);
+  padding: 20px;
+  position: relative;
+  flex: 0 0 50%;
+  min-height: 100vh;
+}
+
+.auth-credits {
+  text-align: center;
+}
+
+.auth-panel-wrapper {
+  flex: 0 0 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 32px;
+}
+
+.auth-panel {
+  background-color: rgba(24,24,24,0.98);
+  border-radius: 12px;
+  padding: 32px;
+  max-width: 420px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.auth-logo {
+  display: block;
+  margin: 0 auto 30px;
+  max-width: 200px;
+  height: auto;
+}
+
+.dark-mode .auth-panel {
+  background-color: #1e1e1e;
+  color: #fff;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+/* === RESPONSIVIDADE === */
+@media (max-width: 767px) {
+  .auth-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 100vh;
+  }
+
+  .auth-bg {
+    width: 100% !important;
+    height: 18vh !important;
+    min-height: 72px !important;
+    max-height: 120px !important;
+    background-position: center !important;
+    background-size: cover !important;
+  }
+
+  /* Center the panel vertically on mobile to avoid it hugging the top */
+  .auth-panel-wrapper {
+    width: 100% !important;
+    min-height: calc(100vh - 18vh) !important;
+    height: auto !important;
+    padding: 16px !important;
+    display: flex !important;
+    align-items: center !important;      /* changed: center vertically */
+    justify-content: center !important;  /* changed: center horizontally */
+  }
+
+  .auth-panel {
+    width: 100% !important;
+    max-width: none !important;
+    /* don't force full viewport height here — allow internal scroll */
+    min-height: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 20px 16px !important;
+    border-radius: 12px !important; /* keep card feel */
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important; /* center contents vertically inside panel */
+    overflow: hidden !important;
+  }
+
+  /* Slightly lower the logo so title and fields sit more centered visually */
+  .auth-logo {
+    margin-top: 10px !important;
+    margin-bottom: 14px !important;
+    max-width: 160px !important;
+  }
+
+  /* Make the form scrollable if it becomes taller than the available space */
+  .form-scroll {
+    width: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    max-height: calc(100vh - 18vh - 140px); /* leave room for header/logo and paddings */
+    padding-right: 6px; /* prevent content touching edge when scrollbar appears */
+  }
+
+  .auth-credits, .footer-copyright {
+    display: none !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .auth-panel {
+    padding: 12px !important;
+  }
+}
+
+/* Refine alignment and spacing for checkbox and terms text */
+.auth-panel .form-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px; /* Increase gap for better separation */
+  margin-bottom: 24px; /* Ensure proper separation from the button */
+}
+
+.auth-panel .form-check-label {
+  font-size: 14px; /* Match computed font size */
+  line-height: 21px; /* Match computed line height */
+  text-align: center; /* Center the text */
+  margin-left: 8px; /* Add spacing to separate text from checkbox */
+}
+
+.auth-panel .form-check-input {
+  width: 20px; /* Adjust size for better visibility */
+  height: 20px;
+}
+
+/* Redesigned checkbox and terms text */
+.form-check.redesigned {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px; /* Ensure proper spacing */
+  margin-bottom: 24px;
+}
+
+.form-check-input.redesigned-checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary-color);
+}
+
+.form-check-label.redesigned-label {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--text-color);
+  margin-left: 4px; /* Add slight spacing between checkbox and text */
+}
+
+.terms-link {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.terms-link:hover {
+  text-decoration: underline;
+}

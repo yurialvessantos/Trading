@@ -1,0 +1,193 @@
+/* Sidebar styles - cleaned and animations for expand/collapse */
+
+.sections .section-group .section-item {
+  padding: 12px 16px;
+  display: flex;
+  align-items: flex-start;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.6;
+  transition: color 0.18s ease;
+}
+
+/* Title in the group (module header) */
+.section-group .section-item.section-group-titulo {
+  font-weight: 600;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Item title default and active state */
+.sections .section-group .section-item .item-title {
+  color: var(--text-color-light) !important;
+  font-size: 15px;
+  word-break: break-word;
+  white-space: normal;
+  margin: 0;
+  max-width: 100%;
+}
+
+.section-item.active .item-title {
+  color: #4CAF50;
+}
+
+/* Layout for the bullet/check area */
+.sections .section-group .section-item .item-bull {
+  flex-shrink: 0;
+  width: 24px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  margin-right: 12px;
+  margin-top: 2px;
+}
+
+/* Small empty circle for not-watched */
+.sections .section-group .section-item .item-bull .bull {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(200,200,200,0.5);
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Checkmark for watched */
+.sections .section-group .section-item .item-bull .checkmark {
+  color: #4CAF50;
+  font-size: 14px;
+  line-height: 1;
+  display: inline-block;
+  transform: translateY(1px);
+}
+
+/* Item content wrapper */
+.sections .section-group .section-item .item-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Smaller label under title (e.g. "3 aulas") */
+.sections .section-group .section-item .item-label {
+  color: rgba(255,255,255,0.6);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* Spacing between lesson items */
+.section-group-items .section-item {
+  padding: 10px 16px;
+  padding-left: 36px; /* give space so bullet aligns visually */
+  display: flex;
+  align-items: flex-start;
+}
+
+.section-group-items .section-item + .section-item {
+  margin-top: 6px;
+}
+
+/* Collapse / expand behavior with animation */
+.section-group-items {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-6px);
+  overflow: hidden;
+  transition: max-height 520ms cubic-bezier(.2,.8,.2,1), opacity 420ms ease, transform 420ms cubic-bezier(.2,.8,.2,1);
+}
+
+/* When module title is not collapsed, show items */
+.section-group-titulo:not(.collapsed) + .section-group-items {
+  max-height: 1000px; /* large enough to show all items */
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ensure the guide sits behind items: create stacking context on the items container */
+.section-group.open .section-group-items {
+  position: relative;
+  z-index: 0; /* stacking context baseline */
+}
+
+/* layout variables to compute exact guide position */
+.sections {
+  --lesson-padding-left: 36px; /* matches .section-group-items .section-item padding-left */
+  --item-bull-width: 24px;     /* matches .item-bull width */
+  --bullet-size: 12px;        /* matches .bull width/height */
+}
+
+/* vertical guide line for expanded group only */
+.section-group.open .section-group-items::before {
+  content: '' !important;
+  position: absolute;
+  /* exact position computed from runtime values (padding-left 16px + half bullet width 40px/2 = 36px) */
+  left: 36px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: rgba(255,255,255,0.06) !important;
+  border-radius: 1px;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 260ms ease, transform 320ms cubic-bezier(.2,.8,.2,1);
+  z-index: 0; /* behind item content which will use higher z */
+}
+
+/* make bullets and checkmarks render above the guide */
+.section-group.open .section-item .item-bull {
+  position: relative;
+  z-index: 2; /* render above the guide line */
+}
+
+.section-group.open .section-item .checkmark {
+  position: relative;
+  z-index: 2;
+}
+
+/* connector (small vertical from bullet) should also be above the guide */
+.section-group.open .section-item .item-bull .bull::after {
+  z-index: 2;
+}
+
+/* vertical small connector from bullet to the guide line for the expanded group */
+.section-group.open .section-item .item-bull .bull::after,
+.section-group.open .section-item .item-bull .checkmark::after {
+  content: '' !important;
+  position: absolute;
+}
+
+.section-group.open .section-item .item-bull {
+  position: relative;
+}
+
+.section-group.open .section-item .item-bull .bull::after {
+  content: '' !important;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 14px;
+  width: 2px;
+  height: calc(100% - 14px);
+  background: rgba(255,255,255,0.06) !important;
+  opacity: 1;
+}
+
+/* ensure only the expanded group's items show the guide line */
+.section-group:not(.open) .section-group-items::before,
+.section-group:not(.open) .section-item .item-bull::after {
+  display: none !important;
+}
+
+/* remove any leftover vertical lines or pseudo elements (narrowed) */
+.sections .section-group .section-item::before,
+.sections .section-group .section-item .item-bull::before {
+  content: none !important;
+}
+
+/* Dark mode override */
+.dark-mode .sections .section-group .section-item .item-title {
+  color: var(--text-color-dark) !important;
+}
+
+/* final cleanup: ensure no stray fragments/styles remain */
+/* ...end of Sidebar.css */

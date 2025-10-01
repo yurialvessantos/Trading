@@ -1,0 +1,233 @@
+/* Reutilizamos a maioria dos estilos da página de login */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center; /* Alinha verticalmente checkbox e texto */
+    gap: 8px; /* Espaçamento entre checkbox e texto */
+    font-size: 14px;
+}
+
+.checkbox-container input[type="checkbox"] {
+    width: 16px;   /* Tamanho do checkbox */
+    height: 16px;
+    margin: 0;     /* Remove margem extra que alguns navegadores aplicam */
+}
+
+.auth-bg {
+  background-image: var(--auth-bg-image);
+  background-position: var(--auth-bg-position);
+  background-size: cover;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  color: var(--auth-bg-text-color);
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.auth-credits {
+  text-align: center;
+}
+
+.footer-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.footer-message .icon-wrapper {
+  margin: 0 5px;
+}
+
+.footer-copyright {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.auth-panel-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+}
+
+.auth-panel {
+  width: 100%;
+  max-width: 300px;
+  padding: 14px;
+  border-radius: 10px;
+  background-color: rgba(24, 24, 24, 0.86);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.dark-mode .auth-panel {
+  background-color: #1e1e1e;
+  color: #fff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.auth-logo {
+  display: block;
+  margin: 0 auto 12px;
+  max-width: 110px;
+  height: auto;
+}
+
+.auth-tab {
+  display: flex;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--border-color-light);
+  gap: 0;
+}
+
+.dark-mode .auth-tab {
+  border-bottom-color: var(--border-color-dark);
+}
+
+.auth-link, .auth-link.active {
+  flex: 1 1 50%;
+  text-align: center;
+  padding: 10px 6px;
+  color: var(--auth-link-color);
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  white-space: nowrap; /* prevent wrapping */
+}
+
+.auth-link:hover {
+  color: var(--auth-link-hover-color);
+  text-decoration: none;
+}
+
+.auth-link.active {
+  border-bottom: 2px solid var(--main-color);
+  transition: all 0.3s ease;
+}
+
+.form-check-label {
+  display: inline-flex;
+  align-items: center;  /* força o alinhamento do conteúdo */
+  gap: 8px;             /* espaço entre o checkbox e o texto */
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.form-check-input {
+  margin: 0;        /* zera qualquer margem do navegador */
+  flex-shrink: 0;   /* não deixa o checkbox deformar */
+  transform: translateY(-1px); /* ajusta manualmente (mude -1px para -2px ou 0 se precisar) */
+}
+
+.form-check-label span,
+.form-check-label .terms-link {
+  line-height: 18px; /* igual à altura do checkbox */
+  display: inline-flex;
+  align-items: center;
+}
+
+.alert {
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.alert-danger {
+  background-color: rgba(255, 59, 48, 0.1);
+  color: #ff3b30;
+  border: 1px solid rgba(255, 59, 48, 0.2);
+}
+
+.dark-mode .alert-danger {
+  background-color: rgba(255, 69, 58, 0.1);
+  color: #ff453a;
+  border: 1px solid rgba(255, 69, 58, 0.2);
+}
+
+/* Estilos específicos da página de cadastro */
+.terms-link {
+  color: var(--main-color);
+  text-decoration: underline;
+}
+
+.dark-mode .terms-link {
+  color: var(--main-color);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .auth-panel {
+    margin: 0 auto;
+    max-width: 90%;
+    padding: 20px;
+    min-height: 48vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .auth-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+}
+
+/* Desktop shift to reveal more of background image */
+@media (min-width: 992px) {
+  .auth-panel-wrapper {
+    justify-content: flex-end;
+    padding-right: 8%;
+  }
+
+  .auth-panel {
+    margin-right: 20px;
+  }
+}
+
+/* Small screens: make it slightly smaller */
+@media (max-width: 480px) {
+  .auth-panel {
+    max-width: 260px;
+    padding: 12px;
+  }
+
+  .auth-logo {
+    max-width: 96px;
+  }
+}
+
+/* Keep the two tabs side-by-side on very small screens */
+@media (max-width: 360px) {
+  .auth-tab { flex-wrap: nowrap; }
+  .auth-link, .auth-link.active { padding: 8px 4px; font-size: 0.95rem; }
+}

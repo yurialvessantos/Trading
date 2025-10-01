@@ -1,0 +1,158 @@
+/* Overrides específicos da Vitrine para o modo claro
+   Corrige fundo preto no bloco "1 - Comece por aqui" */
+
+/* Ajusta navegação responsiva: esconde setas quando viewport é estreita
+   e previne grande espaço vazio entre cursos */
+@media (max-width: 1200px) {
+  .swiper-vitrine .swiper-button-prev,
+  .swiper-vitrine .swiper-button-next {
+    transform: scale(0.9);
+  }
+}
+@media (max-width: 992px) {
+  .swiper-vitrine .swiper-button-prev,
+  .swiper-vitrine .swiper-button-next { display: none; }
+}
+
+/* Área da vitrine inteira em modo claro */
+body:not(.dark-mode) .swiper-vitrine {
+  background-color: #ffffff !important;
+}
+
+/* Container do swiper da vitrine */
+body:not(.dark-mode) .swiper-vitrine .swiper-container,
+body:not(.dark-mode) .swiper-container[class*="vitrine-"] {
+  background-color: #ffffff !important;
+}
+
+/* Título da seção */
+body:not(.dark-mode) .swiper-vitrine .vitrine-title span {
+  color: #111827; /* cinza bem escuro para contraste */
+}
+
+/* Slides/itens da vitrine (evitar fundos escuros herdados) */
+body:not(.dark-mode) .swiper-vitrine .swiper-slide,
+body:not(.dark-mode) .swiper-vitrine .item-box,
+body:not(.dark-mode) .swiper-vitrine .item-box-produto,
+body:not(.dark-mode) .swiper-vitrine .wrapper {
+  background: #ffffff !important;
+}
+
+/* Garantir que setas/paginação fiquem visíveis no claro */
+body:not(.dark-mode) .swiper-vitrine .swiper-button-prev,
+body:not(.dark-mode) .swiper-vitrine .swiper-button-next {
+  color: #111827; /* quase preto */
+}
+body:not(.dark-mode) .swiper-vitrine .swiper-pagination-bullet {
+  background: #9ca3af; /* cinza médio */
+}
+body:not(.dark-mode) .swiper-vitrine .swiper-pagination-bullet-active {
+  background: #111827;
+}
+
+/* Força os ícones dos botões (banner) a aparecerem mesmo com CSS externo */
+.banner-netflix button svg, .banner-netflix button path, .banner-netflix button circle,
+.banner-netflix button rect { fill: #fff !important; stroke: #fff !important; }
+
+
+
+/* Esconde setas quando showNavigation=false (classe aplicada inline) */
+.swiper-vitrine .hidden {
+  display: none !important;
+}
+
+/* Dark mode overrides for the Vitrine to prevent white patches */
+body.dark-mode .swiper-vitrine,
+body.dark-mode .swiper-vitrine .swiper-container,
+body.dark-mode .swiper-container[class*="vitrine-"] {
+  background-color: #0b0f11 !important; /* page panel background */
+  color: #e6efe9 !important;
+}
+
+body.dark-mode .swiper-vitrine .vitrine-title span {
+  color: #e6efe9 !important;
+}
+
+body.dark-mode .swiper-vitrine .swiper-slide,
+body.dark-mode .swiper-vitrine .item-box,
+body.dark-mode .swiper-vitrine .item-box-produto,
+body.dark-mode .swiper-vitrine .wrapper {
+  background: transparent !important; /* keep poster cards' artwork visible */
+  color: #e6efe9 !important;
+  border-color: rgba(255,255,255,0.04) !important;
+}
+
+/* Ensure pagination / bullets are visible in dark mode */
+body.dark-mode .swiper-vitrine .swiper-pagination-bullet {
+  background: rgba(255,255,255,0.12) !important;
+}
+body.dark-mode .swiper-vitrine .swiper-pagination-bullet-active {
+  background: #10b981 !important; /* green accent */
+}
+
+/* Make sure navigation arrows are visible in dark */
+body.dark-mode .swiper-vitrine .swiper-button-prev,
+body.dark-mode .swiper-vitrine .swiper-button-next {
+  color: rgba(255,255,255,0.9) !important;
+}
+
+/* Tidy up banner icons in dark mode (reinforce) */
+body.dark-mode .banner-netflix button svg,
+body.dark-mode .banner-netflix button path,
+body.dark-mode .banner-netflix button circle,
+body.dark-mode .banner-netflix button rect {
+  fill: #fff !important;
+  stroke: #fff !important;
+}
+
+/* Box shadow for cards to read better on dark background */
+body.dark-mode .swiper-vitrine .item-box-produto,
+body.dark-mode .swiper-vitrine .item-box {
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6) !important;
+}
+
+/* Footer overrides to respond immediately to theme toggle */
+body.dark-mode .vitrine-footer {
+  background-color: #0b0f11 !important; /* dark footer bg */
+  color: #e6efe9 !important;
+  border-top: 1px solid rgba(255,255,255,0.04) !important;
+}
+body.dark-mode .vitrine-footer a { color: rgba(255,255,255,0.85) !important; }
+
+body:not(.dark-mode) .vitrine-footer {
+  background-color: #ffffff !important; /* light footer bg */
+  color: #111827 !important;
+  border-top: 1px solid rgba(0,0,0,0.06) !important;
+}
+body:not(.dark-mode) .vitrine-footer a { color: #0f766e !important; }
+
+/* Simplificando os seletores do footer para evitar conflitos */
+.vitrine-footer {
+  margin: 0 !important;
+  padding: 32px !important;
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  border-top: 1px solid rgba(0,0,0,0.06) !important;
+}
+
+.vitrine-footer a {
+  color: #0f766e !important;
+}
+
+/* Dark mode simples e direto */
+.dark-mode .vitrine-footer {
+  background-color: #0b0f11 !important;
+  color: #e6efe9 !important;
+  border-top: 1px solid rgba(255,255,255,0.04) !important;
+}
+
+.dark-mode .vitrine-footer a {
+  color: rgba(255,255,255,0.85) !important;
+}
+
+/* Also ensure footer does not create extra spacing showing ancestor bg */
+.vitrine-footer {
+  background-clip: padding-box !important;
+  box-shadow: none !important;
+  margin-top: 0 !important;
+}

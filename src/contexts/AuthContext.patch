@@ -1,0 +1,44 @@
+--- AuthContext.tsx.original
++++ AuthContext.tsx.fixed
+@@ -1,4 +1,4 @@
+-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
++import React, { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
+ import supabase from '../services/supabaseClient';
+ 
+ interface User {
+@@ -14,6 +14,9 @@
+     session: any;
+     weakPassword?: any;
+   } | null;
++  user?: any;
++  session?: any;
++  weakPassword?: any;
+   error: any;
+ }
+ 
+@@ -686,7 +689,7 @@
+         registrationData.userId = user.id;
+         
+         console.log('✅ Conta criada com sucesso no Supabase Auth');
+-        console.log('🔑 ID do usuário:', data.user.id);
++        console.log('🔑 ID do usuário:', user.id);
+         console.log('⏱️  Tempo total de autenticação:', Date.now() - authStart, 'ms');
+         
+         logStepCompletion('auth', true);
+@@ -851,7 +854,7 @@
+         registrationData.userId = data.user.id;
+         
+         console.log('✅ Conta criada com sucesso no Supabase Auth');
+-        console.log('🔑 ID do usuário:', data.user.id);
++        console.log('🔑 ID do usuário:', user.id);
+         console.log('⏱️  Tempo total de autenticação:', Date.now() - authStart, 'ms');
+         
+         logStepCompletion('auth', true);
+@@ -859,6 +862,7 @@
+           message: authError instanceof Error ? authError.message : 'Erro desconhecido',
+           error: authError
+         });
++        
+         const error = authError instanceof Error ? authError : new Error('Erro desconhecido ao criar conta');
+         logStepCompletion('auth', false, error);
+         throw authError; // Relança o erro para ser tratado pelo bloco catch externo

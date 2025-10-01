@@ -1,0 +1,37 @@
+.btn-bull.active {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.dark-mode .btn-bull.active {
+  background-color: #45a049;
+  color: white;
+}
+
+.btn-like.active {
+  background-color: #2196F3;
+  color: white;
+}
+
+.dark-mode .btn-like.active {
+  background-color: #1976D2;
+  color: white;
+}
+
+.btn-like.active .icon {
+  fill: white;
+}
+
+.btn-bull.active .icon {
+  fill: white;
+}
+
+/* Hover effects */
+.btn-bull:hover {
+  background-color: #e0e0e0;
+  transition: background-color 0.2s;
+}
+
+.dark-mode .btn-bull:hover {
+  background-color: #424242;
+}

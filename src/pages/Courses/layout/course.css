@@ -1,0 +1,161 @@
+/* Reset video container styles */
+.video-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+  height: 0;
+  overflow: hidden;
+  margin: 20px 0;
+  background: #000;
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Keep the floating toggle above the player */
+.class-video-container .toggle {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+}
+/* Pretty circular controls with hover fade */
+.player-controls {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  gap: 12px;
+  pointer-events: auto;
+}
+.player-controls .ctrl {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border: 2px solid rgba(255,255,255,0.6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity .2s ease, transform .08s ease, background-color .2s ease, border-color .2s ease;
+  opacity: .35; /* mouse fora do video */
+}
+.video-container:hover .player-controls .ctrl { opacity: 1; }
+.player-controls .ctrl:hover { transform: scale(1.04); }
+.player-controls .ctrl .icon { display: block; }
+
+/* Better contrast for light theme */
+body:not(.dark-mode) .player-controls .ctrl {
+  background: rgba(0,0,0,0.15);
+  color: #0f1417;
+  border-color: rgba(0,0,0,0.45);
+}
+
+/* Força visibilidade do SVG dentro dos controles mesmo se CSS externo sobrescrever */
+.player-controls .ctrl .icon,
+.player-controls .ctrl svg,
+.player-controls .ctrl path,
+.player-controls .ctrl rect,
+.player-controls .ctrl circle {
+  /* Herda a cor do botão (color) para ícones */
+  fill: currentColor !important;
+  stroke: currentColor !important;
+}
+
+
+/* Ensure the page background follows dark/light correctly and no white bands */
+.content-wrapper.center {
+  background: transparent;
+}
+
+/* Estilos para aulas vistas */
+.section-item .bull.viewed {
+  background-color: #4CAF50 !important;
+}
+
+.dark-mode .section-item .bull.viewed {
+  background-color: #4CAF50 !important;
+}
+
+/* Respect body dark-mode flipping applied at app level */
+.app.dark-mode .content-wrapper.center { background: transparent; }
+
+/* Estilização para aulas vistas */
+.content-wrapper .breadcrumb li[data-viewed="true"] {
+  color: #4CAF50;
+}
+.content-wrapper .breadcrumb li[data-viewed="true"]:before {
+  content: "✓";
+  margin-right: 5px;
+  color: #4CAF50;
+}
+
+/* Sidebar collapse animation with smooth transition */
+.section-items {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.35s ease, opacity 0.2s ease;
+}
+.section-items.show {
+  max-height: 1600px; /* valor alto para comportar listas longas */
+  opacity: 1;
+}
+
+/* Dark theme hard overrides to prevent white bands from external CSS */
+body.dark-mode, .app.dark-mode { background-color: #121212 !important; }
+.app.dark-mode .content-wrapper.center,
+.app.dark-mode .breadcrumb,
+.app.dark-mode .class,
+.app.dark-mode article,
+.app.dark-mode .class-control,
+.app.dark-mode .class-control .row,
+.app.dark-mode .class-control .col-12,
+.app.dark-mode .sections { background: transparent !important; }
+
+.app.dark-mode hr { border-color: rgba(255,255,255,0.08) !important; }
+
+/* Center course title and hide breadcrumb path */
+.breadcrumb-title {
+  position: relative;
+  align-items: center;
+}
+.breadcrumb-title > div:first-child {
+  z-index: 2; /* keep button above centered title */
+}
+.breadcrumb-title .course-title-wrapper {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+}
+.breadcrumb-title .course-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap; /* remove line breaks */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100% - 160px); /* leave room for the back button */
+  text-align: center;
+  font-weight: 700;
+}
+.back-to-vitrine {
+  z-index: 3;
+}
+
+@media (max-width: 576px) {
+  .breadcrumb-title .course-title {
+    font-size: 1.05rem;
+    max-width: calc(100% - 120px);
+  }
+}
+

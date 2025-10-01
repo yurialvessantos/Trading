@@ -1,0 +1,50 @@
+/* Move video above course column */
+.course-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.course-page .video-section {
+  order: -1; /* Move video to the top */
+  margin-bottom: 20px;
+}
+
+/* Fix theme toggle button design */
+.theme-toggle {
+  background-color: var(--main-color);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+.theme-toggle:hover {
+  background-color: var(--main-color-hover);
+}
+
+/* Ensure responsiveness for course pages on mobile screens */
+@media (max-width: 768px) {
+  .course-page {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .course-page .course-column {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .course-page .video-section,
+  .course-page .action-buttons {
+    order: -1; /* Move video and buttons to the top */
+    margin-bottom: 20px;
+  }
+
+  .course-page .lessons-table {
+    order: 0; /* Ensure lessons table stays below */
+  }
+}
